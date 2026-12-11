@@ -39,7 +39,7 @@ Full rules: `ENGINEERING_STANDARD.md`.
 ## Design
 
 - [ ] Design brief written: users, three-word personality, references, signature element
-- [ ] Full UI/UX designed in Penpot (Docker) before coding: every page at phone, tablet and desktop, flows, states, confirmations, tokens and components; approved by the owner; recorded in `docs/DESIGN.md`; later design changes made in Penpot first
+- [ ] Full UI/UX designed in a design tool the agent can use over MCP before coding: every page at phone, tablet and desktop, flows, states, confirmations, tokens and components; approved by the owner; recorded in `docs/DESIGN.md`; later design changes made in the design first
 - [ ] Tokens defined first; no one-off colours, sizes or spacing
 - [ ] No banned visual defaults (purple gradients, gradient text, glow, centered hero plus three cards, emoji icons, default component look, default fonts)
 - [ ] Every font, colour and layout choice can be explained

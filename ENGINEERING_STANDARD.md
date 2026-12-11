@@ -20,12 +20,12 @@ The brief is one or two pages. It is updated when a decision changes.
 **Production pipeline.** Every build with an interface follows this order, and no step is skipped:
 
 1. Work brief and architecture choice (this section and section 2).
-2. **Full UI/UX design in Penpot** (the Docker instance), covering every page at phone, tablet and desktop sizes, the flows, states and confirmations (`MANDATORY.md` section 3).
-3. **Owner approval** of the Penpot design.
+2. **Full UI/UX design in a design tool** the AI agent can work in over MCP (for example Penpot, Figma or Pencil), covering every page at phone, tablet and desktop sizes, the flows, states and confirmations (`MANDATORY.md` section 3).
+3. **Owner approval** of the design.
 4. Code, on branches with pull requests (section 4.3), following the approved design.
 5. Review against `CHECKLIST.md`, then merge and release.
 
-When the design changes later, Penpot is updated first and the code follows. The Penpot project and file are recorded in `docs/DESIGN.md`.
+When the design changes later, the design is updated first and the code follows. The design tool, project and file are recorded in `docs/DESIGN.md`.
 
 ---
 
@@ -163,7 +163,7 @@ Someone new must be able to take over the system from the documents alone. Minim
 | File | Contents |
 |---|---|
 | `README.md` | What it is, who it is for, quick start in five commands or fewer, links to the rest |
-| `docs/DESIGN.md` | The Penpot project and files (names and links), the design tokens, and when the design was last approved |
+| `docs/DESIGN.md` | The design tool, project and files (names and links), the design tokens, and when the design was last approved |
 | `docs/ARCHITECTURE.md` | Components and how they connect (one context diagram and one container diagram, C4 style), data flow, technology and why |
 | `docs/SETUP.md` | Local development: requirements, install, seed fake data, run, test |
 | `docs/DEPLOYMENT.md` | Environments, how to deploy, how to roll back, migrations |
