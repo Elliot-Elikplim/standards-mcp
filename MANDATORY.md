@@ -26,33 +26,33 @@ Adding the block is a documentation change: do it on a branch with a pull reques
 
 ## 2. Use the standards at every step
 
-1. **Start:** call `task_requirements` (MCP) or read the relevant sections. For a new project, write the work brief, choose the architecture, then **design the UI/UX in Penpot (section 3) before any code**.
+1. **Start:** call `task_requirements` (MCP) or read the relevant sections. For a new project, write the work brief, choose the architecture, then **design the UI/UX in a design tool (section 3) before any code**.
 2. **Each page, screen or feature:** check it against the rules in section 4 before moving on, not only at the end.
 3. **Finish:** report against `CHECKLIST.md`: met, not met, and not verified with the reason. Never claim a check passed without running it.
 4. Where the standards are silent, follow established industry practice. Never invent rules, patterns or "anti-AI" tricks.
 
 ---
 
-## 3. Design the UI/UX in Penpot before any code
+## 3. Design the UI/UX in a design tool before any code
 
-The full UI/UX design is done in **Penpot** before coding starts. It is one of the most important steps of the production pipeline: brief, architecture, **UI/UX design in Penpot, owner approval**, then code. No interface is coded from imagination.
+The full UI/UX design is done in a **design tool** before coding starts. It is one of the most important steps of the production pipeline: brief, architecture, **UI/UX design, owner approval**, then code. No interface is coded from imagination.
 
-**Use the Penpot that runs in Docker.**
-- If a Penpot instance is running in Docker (usually `http://localhost:9001`), use it. Do not use another design tool in its place.
-- If it is not running, start it (`docker compose -p penpot -f docker-compose.yaml up -d`, using Penpot's official compose file) rather than skipping the design step.
-- Where the Penpot MCP server is connected, AI assistants use it to read and create the designs; otherwise they prepare the design in Penpot with the owner.
+**Use a design tool the AI agent can work in over MCP.**
+- Any design tool with an MCP server the agent can read from and write to is fine: for example Penpot, Figma or Pencil. Use the one the owner or project already uses; record the choice in `docs/DESIGN.md`.
+- Self-hosted Penpot in Docker is one option. If that is the project's tool and it is not running, start it (`docker compose -p penpot -f docker-compose.yaml up -d`, using Penpot's official compose file) rather than skipping the design step.
+- Where the tool's MCP server is connected, AI assistants use it to read and create the designs; otherwise they prepare the design in the tool with the owner. If no tool can be reached, stop and tell the owner instead of coding from imagination.
 
-**What the Penpot design must contain before coding starts**
+**What the design must contain before coding starts**
 - The sitemap and user flows, including sign-in, the main tasks and every confirmation from section 4.
 - **Every page and screen** the build includes, each at **phone, tablet and desktop** sizes, with the navigation from section 4 (collapsible sidebar and hamburger drawer for apps; top navigation and hamburger for websites).
 - The states that matter: empty, loading, error, success, long and short content, and each confirmation dialog.
-- The design tokens (type scale, colours, spacing, radii) and reusable components, built as a Penpot library and kept in step with the code.
+- The design tokens (type scale, colours, spacing, radii) and reusable components, built as a library in the design tool and kept in step with the code.
 - Real-looking content (names, numbers, local formats), never lorem ipsum.
 
 **Approval and changes**
-- The owner reviews and approves the Penpot design before coding. The code follows the approved design.
-- **When the design changes, change Penpot first**, then the code, so Penpot always matches what is built. A change asked for during coding is drawn in Penpot as part of the same change.
-- Record the Penpot project and file names (and links) in the project's `docs/DESIGN.md`.
+- The owner reviews and approves the design before coding. The code follows the approved design.
+- **When the design changes, change the design first**, then the code, so the design always matches what is built. A change asked for during coding is drawn in the design tool as part of the same change.
+- Record the design tool, project and file names (and links) in the project's `docs/DESIGN.md`.
 - Small fixes that do not change how a screen looks or works (a typo, a broken link) do not need a new design.
 
 ---
@@ -89,7 +89,7 @@ These must be present in every real build. They are never skipped, simplified aw
 - No em dashes and no AI phrasing in any text the user or reader sees, including documentation.
 
 **Engineering**
-- No interface is coded before its UI/UX design is approved in Penpot (section 3).
+- No interface is coded before its UI/UX design is approved in the design tool (section 3).
 - Never commit to `main`: branch, pull request, checks, owner review and merge.
 - Clean repository; code and system documentation kept current.
 

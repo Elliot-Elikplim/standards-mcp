@@ -32,7 +32,7 @@ Before any screen is built, write a one-page **design brief**:
 
 If a choice cannot be explained ("why this font?"), it is a default, and defaults must be replaced.
 
-7. **The full UI/UX design in Penpot**, using the Penpot instance in Docker: every page and screen at phone, tablet and desktop sizes, the user flows, the important states and confirmations, and a component library built from the tokens. The owner approves it before any code is written, and later design changes are made in Penpot first. Full rule: `MANDATORY.md` section 3.
+7. **The full UI/UX design in a design tool** the AI agent can work in over MCP (for example Penpot, Figma or Pencil): every page and screen at phone, tablet and desktop sizes, the user flows, the important states and confirmations, and a component library built from the tokens. The owner approves it before any code is written, and later design changes are made in the design first. Full rule: `MANDATORY.md` section 3.
 
 ### 2.1 Standard patterns, not invented ones
 Avoiding the AI look must never mean inventing strange interfaces. **Interaction patterns follow industry standards**: navigation, forms, tables, dialogs, menus, scrolling and gestures behave the way people already know from established products and from WAI-ARIA Authoring Practices, Apple Human Interface Guidelines, Material Design, IBM Carbon and the GOV.UK Design System. Character comes from the brand (type, colour, imagery, content, tone, signature element), not from unusual mechanics. Do not invent rules, patterns or "anti-AI" tricks that are not in these standards; where the standards are silent, follow the most accepted industry practice. Full rule: `ENGINEERING_STANDARD.md` section 3.
@@ -343,7 +343,7 @@ Before shipping, answer honestly:
 
 | Version | Change |
 |---|---|
-| 1.5 | Step 7 in section 2: the full UI/UX design is done and approved in Penpot (Docker) before coding; design changes go to Penpot first |
+| 1.5 | Step 7 in section 2: the full UI/UX design is done and approved in the design tool before coding; design changes go to the design first |
 | 1.4 | Sign out now always asks for confirmation; important setting changes added to the confirmation list. Non-negotiable rules collected in `MANDATORY.md` |
 | 1.3 | Added section 4.7: confirmations and destructive actions (undo, confirm, type-to-confirm, re-authentication, dialog wording) |
 | 1.2 | Added section 2.1: use standard interaction patterns; do not invent patterns or rules to avoid the AI look |

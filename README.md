@@ -36,7 +36,7 @@ Global rules for every project: programming, system design, interfaces and writi
 |---|---|
 | `mandatory_rules()` | The non-negotiable rules. Read first in every session |
 | `project_rules_block(tool)` | The standards block for a project's instruction file and where it goes (`claude`, `codex`, `cursor`, `copilot`, `windsurf`, `gemini`) |
-| `task_requirements(task_type)` | Mandatory steps for a task: `new_project`, `ui_design` (Penpot, before coding), `feature`, `ui`, `api_backend`, `documentation`, `repository_cleanup`, `client_standards`. Call it first |
+| `task_requirements(task_type)` | Mandatory steps for a task: `new_project`, `ui_design` (in a design tool, before coding), `feature`, `ui`, `api_backend`, `documentation`, `repository_cleanup`, `client_standards`. Call it first |
 | `list_standards` | What is available |
 | `get_standard(name, section?)` | Full standard (`security`, `design`, `experience`, `engineering`, `checklist`) or one section, e.g. `section="Authentication"` |
 | `search_standards(query)` | Find every rule that mentions something, e.g. `"webhook"` |

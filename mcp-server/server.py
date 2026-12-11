@@ -53,7 +53,8 @@ mcp = FastMCP(
         "instruction file (CLAUDE.md, AGENTS.md, .cursor/rules, copilot-instructions, .windsurfrules, "
         "GEMINI.md) contains the block from project_rules_block; add it if missing. Do not change "
         "established design, structure or architecture unless the owner asks. Design the full UI/UX "
-        "in Penpot (Docker) and get the owner's approval before any interface code. At the start of any "
+        "in a design tool you can use over MCP (Penpot, Figma, Pencil or another) and get the owner's "
+        "approval before any interface code. At the start of any "
         "programming, system design, UI, documentation or copywriting task, call task_requirements "
         "with the task type and follow every step it returns; read the relevant sections with "
         "get_standard. Follow established industry practice; never invent rules or patterns that are "
@@ -160,7 +161,7 @@ TASKS: dict[str, dict[str, list[str]]] = {
             "Choose the architecture type A, B, C or D (engineering section 2) and record it in docs/decisions/0001-*.md.",
             "Write the threat model and data classification (security section 1).",
             "Write the design brief and tokens (design section 2) if there is any interface.",
-            "Design the full UI/UX in Penpot (Docker instance, usually http://localhost:9001; start it if it is not running) and get the owner's approval BEFORE writing any interface code (MANDATORY 3). Record the Penpot file in docs/DESIGN.md.",
+            "Design the full UI/UX in a design tool you can use over MCP (Penpot, Figma, Pencil or another the project uses) and get the owner's approval BEFORE writing any interface code (MANDATORY 3). Record the tool and file in docs/DESIGN.md.",
             "Set up a clean repository layout, formatter, linter and .env.example (engineering section 4).",
             "Protect main on GitHub: require pull requests and passing checks, block force pushes and deletion (engineering 4.3).",
             "Set the performance budgets (experience section 1).",
@@ -178,7 +179,7 @@ TASKS: dict[str, dict[str, list[str]]] = {
     "ui": {
         "sections": ["design 2", "design 3", "design 5", "design 6", "design 7", "experience 4", "experience 5"],
         "steps": [
-            "Before coding: the screen is designed in Penpot (phone, tablet, desktop, states) and approved by the owner. If it is not, design it in Penpot first. If the request changes the design, update Penpot first, then the code (MANDATORY 3).",
+            "Before coding: the screen is designed in the project's design tool (phone, tablet, desktop, states) and approved by the owner. If it is not, design it first. If the request changes the design, update the design first, then the code (MANDATORY 3).",
             "Confirm the design brief and tokens exist; use standard interaction patterns (design 2.1).",
             "Design phone, tablet and desktop; no horizontal page scroll from 320 px (design 5).",
             "Give each major function its own page and URL; collapsible sidebar on desktop, drawer on phones (design 6).",
@@ -210,14 +211,14 @@ TASKS: dict[str, dict[str, list[str]]] = {
     "ui_design": {
         "sections": ["mandatory 3", "design 2", "design 3", "design 4", "design 5", "design 6", "design 7", "experience 5"],
         "steps": [
-            "Use the Penpot instance in Docker (usually http://localhost:9001). If it is not running, start it with Penpot's official compose file; never skip to code or use another tool instead.",
-            "Use the Penpot MCP server if it is connected; otherwise prepare the design in Penpot with the owner.",
-            "Build the token set (type scale, colours, spacing, radii) and a component library in Penpot first.",
+            "Use a design tool you can read and write over MCP: the one the project already uses (Penpot, Figma, Pencil or another). If it is self-hosted Penpot and not running, start it with Penpot's official compose file. Never skip to code.",
+            "Use the tool's MCP server if it is connected; otherwise prepare the design in the tool with the owner. If no tool can be reached, stop and tell the owner.",
+            "Build the token set (type scale, colours, spacing, radii) and a component library in the design tool first.",
             "Draw the sitemap and user flows, including sign-in, the main tasks and every required confirmation.",
             "Design every page and screen at phone, tablet and desktop sizes with the required navigation (apps: collapsible sidebar and hamburger drawer; websites: top nav and hamburger).",
             "Design the states: empty, loading, error, success, long and short content, and each confirmation dialog. Use real-looking content.",
             "Check the design against the banned AI defaults (design 3) and the copy rules (design 8).",
-            "Get the owner's approval in Penpot, then record the project and file in docs/DESIGN.md. Coding starts only after approval.",
+            "Get the owner's approval on the design, then record the tool, project and file in docs/DESIGN.md. Coding starts only after approval.",
         ],
     },
     "client_standards": {
@@ -289,8 +290,9 @@ def project_rules_block(tool: str = "claude") -> dict:
         "served by the `standards` MCP server). They are mandatory at every step.\n\n"
         "- Read `MANDATORY.md` first (`mandatory_rules`), then call `task_requirements` for each task "
         "and report against `CHECKLIST.md` at the end.\n"
-        "- Design the full UI/UX in Penpot (the Docker instance) and get the owner's approval before "
-        "writing any interface code; design changes go to Penpot first, then the code.\n"
+        "- Design the full UI/UX in a design tool the agent can use over MCP (Penpot, Figma, Pencil or "
+        "another) and get the owner's approval before writing any interface code; design changes go to "
+        "the design first, then the code.\n"
         "- Apps: collapsible sidebar on desktop, hamburger drawer on phones. Websites: top nav on "
         "desktop, hamburger on phones. No horizontal scroll from 320 px.\n"
         "- Confirm sign out, every delete, role, permission and important setting changes, bulk "
